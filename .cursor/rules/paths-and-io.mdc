@@ -1,0 +1,31 @@
+---
+description: Pfade, Symlinks, Subprocess, Prüfdatei und lokale Analyse-HTTP
+globs: src/lazytag/**
+alwaysApply: false
+---
+
+# Pfade und I/O
+
+## Dateisuche
+
+- Nur `.jpg` / `.jpeg` (case-insensitive), rekursiv; Symlinks standardmäßig **nicht** folgen (`followlinks=False`).
+
+## Prüfdatei (JSON)
+
+- `wurzelverzeichnis`; `datei` relativ dazu; Unicode für Pfade und Tags.
+- Aufgelöste Pfade unter Wurzel halten; kein Pfadausbruch, keine Symlinks nach außen.
+- `preview`-Ausgabe nicht ohne Bestätigung überschreiben.
+- Freigaben nach jedem Bild speichern (TUI und `review`, Fortsetzung nach Abbruch).
+
+## Subprocess
+
+- **Kein** `shell=True` (Chafa, ExifTool). argv-Liste, Pfade als eigene Argumente.
+
+## Analysedienst (HTTP)
+
+- Bilder und Koordinaten nur an konfigurierte **lokale** Endpunkte; keine unbeabsichtigten externen Requests (Redirects/Proxy/URL-Validierung bei Implementierung festlegen).
+- Kompatibilität anderer APIs nicht annehmen — eigener Adapter pro Dienst.
+
+## Performance
+
+- Iterativ verarbeiten; unveränderte Dateien in Wiederholungsläufen überspringen (Fingerabdruck + Analyseeinstellungen).

@@ -1,0 +1,23 @@
+---
+description: Python-Konventionen für lazytag (src/tests)
+globs: src/**/*.py, tests/**/*.py
+alwaysApply: false
+---
+
+# Python
+
+- Paketlayout: `src/lazytag/`; Einstieg `lazytag.cli:main` (Typer): Default → TUI, Unterbefehle für `preview`/`review`/`apply`.
+- Schichten trennen: **Analyseadapter** (HTTP/API) · Kern (Prüfdatei, IPTC, Discovery) · **TUI** · CLI — Kern kennt keine Strata-spezifischen Details.
+- `from __future__ import annotations`; Typen für öffentliche Schnittstellen (Adapter-Protokoll, Prüfdatei-Modelle).
+- Konfiguration: `lazytag.config` / `LAZYTAG_*` (Anbieter, URL, Modell); Modell muss Bildeingabe unterstützen, sonst klar melden.
+
+## Stil
+
+- Bestehende Module als Vorlage; kein zweiter Adapter-Pfad neben der internen Schnittstelle.
+- Fehler **pro Datei** melden und protokollieren; Dienst nicht erreichbar oder ungültige Antwort → kein JPEG anfassen.
+- Nicht implementiert: explizit melden, keine halbfertigen Schreib- oder Übernahmepfade.
+
+## Tests
+
+- Sinnvolle Tests: Discovery, Pfadvalidierung, Adapter mit **Testadapter** (Wechsel Anbieter ohne IPTC/Prüflogik-Änderung).
+- `pytest` unter `tests/`, `pythonpath = src`.

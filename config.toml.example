@@ -1,0 +1,27 @@
+# Beispiel-Konfiguration — kopieren nach:
+#   ~/.config/lazytag/config.toml   (benutzerweit)
+# oder lazytag.toml im Foto-Arbeitsverzeichnis (überschreibt Benutzer-Config).
+#
+# Umgebungsvariablen LAZYTAG_* haben weiterhin Vorrang.
+
+# Sprache: UI und Modell-Tags (de|en). Optional getrennt über [ui] und [analysis].
+[locale]
+# language = "de"
+
+[analysis]
+provider = "strata"
+base_url = "http://127.0.0.1:8080/v1"
+model = "qwen4-35b-a3b-ud-iq3_xxs"
+max_tags = 10
+request_timeout_s = 120.0
+# tag_language = "en"
+
+# Standardpfade für ``lazytag`` ohne Argumente (optional).
+[paths]
+# foto_verzeichnis = "/pfad/zu/fotos"
+# pruefdatei = "/pfad/zu/vorschlaege.json"
+
+[ui]
+# textual = Vollbild-TUI (Standard) · classic = einfaches Textmenü
+main = "textual"
+# language = "en"

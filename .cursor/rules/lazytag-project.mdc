@@ -1,0 +1,26 @@
+---
+description: lazytag Projektkontext, TUI/CLI, Anbieter und Prioritäten
+alwaysApply: true
+---
+
+# lazytag
+
+Linux-CLI mit **TUI** als regulärem Einstieg: lokale JPEGs analysieren, Tag-**Vorschläge** (de/en) prüfen, freigegebene Tags in **IPTC-IIM Keywords** ergänzen. Keine separate Desktop-GUI, keine Cloud, keine Foto-App-Integration.
+
+- Vollständige Anforderungen: `docs/DESIGN.md` (dort nachlesen statt duplizieren).
+- Implementierung: Python unter `src/lazytag/`, ExifTool (IPTC), Chafa (interaktive Bildprüfung in TUI/`review`).
+- **Analysedienst austauschbar:** interne Schnittstelle + Anbieteradapter; erster Adapter **Strata** (Qwen), weitere lokale Dienste später möglich. Anbieter, Basis-URL und bildfähiges Modell konfigurierbar — TUI, Prüfdatei und IPTC hängen **nicht** vom Anbieter ab.
+- Nur explizit **lokale** Dienste; kein Modell-Download, kein implizites Cloud-Fallback. Lokalität (Adresse, Weiterleitungen, Proxy) bei Implementierung durchsetzen.
+
+## TUI und CLI
+
+- `lazytag` bzw. `lazytag [PFAD]` → Terminaloberfläche (Verzeichnis/Prüfdatei, Analyse, Prüfung, Trockenlauf; **Übernahme** nur nach ausdrücklicher Bestätigung).
+- Unterbefehle **englisch** für Automatisierung: `preview`, `review`, `apply`, `--dry-run`, `--output`.
+- Vorgeschlagene Schlagwörter: **deutsch** (Standard) oder **englisch** (`tag_language` / `LAZYTAG_TAG_LANGUAGE`). UI: `language` / `LAZYTAG_LANGUAGE` / `--lang`. Ohne Verzeichnis: **aktuelles Arbeitsverzeichnis**, nicht das Skriptverzeichnis.
+- Tastaturbedienung an OpenCode **orientieren** (Hinweise, Fokus); Kürzel erst im Prototyp festlegen.
+
+## Arbeitsweise
+
+- **Sicherheit und Performance** haben Vorrang.
+- Umsetzungsschritte in `DESIGN.md` (Adapter/Testadapter vor Schreibpfad; `apply` erst nach Tests an Kopien).
+- Chat auf Deutsch; Code-Kommentare bei nicht offensichtlicher Absicht oder Metadaten-Risiken.

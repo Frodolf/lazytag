@@ -1,0 +1,23 @@
+---
+description: IPTC, ExifTool, Modellantworten und sicheres Schreiben
+globs: src/lazytag/**
+alwaysApply: false
+---
+
+# Metadaten-Sicherheit
+
+- **Lesen/Schreiben:** nur IPTC-IIM Keywords. XMP weder für Logik noch absichtlich ändern; EXIF-GPS nur **lesen** als Modell-Hinweis (nicht in Prüfdatei oder IPTC speichern).
+- **Modell/Adapter:** Antworten untrusted — Struktur, Typen, Tag-Inhalte validieren; Fehler → nur dieses Bild, kein Schreiben. Verbindungsfehler ohne Bildänderung.
+- **Trennung:** `preview`, TUI-Prüfung und `review` ändern keine JPEGs; Schreiben nur über `apply` (oder explizit bestätigte TUI-Übernahme) nach Freigabe in der Prüfdatei.
+
+## Vor `apply`
+
+- Fingerabdruck und IPTC erneut lesen; Abweichung zur Prüfdatei → überspringen, neue Vorschau.
+- Nur freigegebene, neue Tags; Duplikate vermeiden (Trim, case-insensitive, bestehende Werte nicht umschreiben).
+- IPTC: **64 Bytes/Keyword**, Kodierung/Umlaute; unsichere verlustfreie Darstellung → nicht schreiben.
+- Backup vor Schreiben; bestehende Backups nicht überschreiben; nach Schreiben IPTC verifizieren.
+- ExifTool nur Keywords gezielt; Verhalten an **Kopien** prüfen.
+
+## Qualität
+
+- Ca. max. 10 Vorschläge/Bild. GPS-/Ortsnamen vom Modell: unzuverlässig, in der Prüfung **als LLM/GPS-Herkunft erkennbar**, nie Auto-Tag.

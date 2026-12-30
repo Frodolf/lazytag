@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets und lokale Konfiguration
+.env
+.env.*
+
+# Laufzeit-Artefakte (Vorschlags-/Protokolldateien lokal halten)
+*.log
+vorschlaege.json
+lazytag.toml
+.lazytag/
+
+# Editor / lokale KI-CLI (Projekt-Einstellungen, Cache)
+.claude/
+
+# Editor (optional; IDE-spezifische Regeln bleiben im Repo, wenn gewünscht)
